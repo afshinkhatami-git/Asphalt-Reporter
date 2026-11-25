@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>برنامه گزارش آسفالت | بیندر ارجمندی</title>
-<style>
+<style id="vazirmatn-font-defs">
 @font-face{
   font-family:'Vazirmatn';
   font-style:normal;
@@ -432,12 +432,16 @@ button{
 #reportWrap{
   overflow-x:auto;
 }
+#reportSheet, #reportSheet *{
+  font-feature-settings:"ss01" 0, "calt" 0;
+}
 #reportSheet{
   background:#fff;
   width:730px;
   margin:0 auto;
   border:2px solid var(--charcoal);
   font-size:12px;
+  font-family:'Vazirmatn', system-ui, sans-serif;
 }
 #reportSheet .rtitle{
   text-align:center;
@@ -448,7 +452,7 @@ button{
 #reportSheet .rtitle .rsub{font-size:11px;color:var(--ink-soft);margin-top:3px;}
 #reportSheet .report-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;color:#1f3d6b;padding:8px 12px 10px;border-top:1px solid #d6d3cb;margin-top:8px;}
 #reportSheet .report-footer.centered-only{justify-content:center;}
-#reportSheet .report-footer .rf-serial{direction:ltr;unicode-bidi:isolate;font-family:monospace,inherit;font-size:11px;color:#1f3d6b;}
+#reportSheet .report-footer .rf-serial{direction:ltr;unicode-bidi:isolate;font-family:'Vazirmatn',monospace,sans-serif;font-size:11px;color:#1f3d6b;}
 .rtable{width:100%;border-collapse:collapse;}
 .rtable td{
   border:1px solid #b9b7b0;
@@ -797,6 +801,7 @@ img,svg,video,canvas{
   }
   #reportSheet .rtitle{padding:10px 6px 8px;}
   #reportSheet .rtitle h3{font-size:13.5px;}
+  #reportSheet .rtitle .rtitle-qc{font-size:13.5px !important;}
   #reportSheet .rtitle .rsub{font-size:10px;}
   .rtable td{
     padding:5px 5px;
@@ -993,7 +998,7 @@ header.top .brand .dot{background:var(--ui-amber);box-shadow:0 0 0 4px rgba(255,
   border:1px solid var(--ui-field);border-radius:var(--r-sm);
 }
 .field input:focus,.field textarea:focus{border-color:var(--ui-mid);box-shadow:0 0 0 3px rgba(255,193,94,.40);}
-.field.invalid input,.field.invalid input[type=text]{border-color:var(--err)!important;}
+.field.invalid input,.field.invalid input[type=text],.field.invalid select{border-color:var(--err)!important;}
 .grad-sum-check .error-msg{border-radius:var(--r-sm);}
 
 /* ---------- جدول‌ها (گرد‌گوشه) ---------- */
@@ -1440,6 +1445,26 @@ body[data-theme="dark"] .choice.start-choice-top.selected .title,
 body[data-theme="dark"] .choice.start-choice-bottom.selected .title{
   color:#ffffff !important;
 }
+.choice.start-choice-top:not(.selected):hover,
+.choice.start-choice-bottom:not(.selected):hover{
+  border-color:var(--amber) !important;
+  background:var(--amber-soft) !important;
+  box-shadow:0 4px 12px rgba(168,106,46,.18) !important;
+}
+.choice.start-choice-top:not(.selected):hover .title,
+.choice.start-choice-bottom:not(.selected):hover .title{
+  color:#7a4a1c !important;
+}
+body[data-theme="dark"] .choice.start-choice-top:not(.selected):hover,
+body[data-theme="dark"] .choice.start-choice-bottom:not(.selected):hover{
+  border-color:var(--ui-amber) !important;
+  background:#3d3428 !important;
+  box-shadow:0 4px 12px rgba(211,154,94,.22) !important;
+}
+body[data-theme="dark"] .choice.start-choice-top:not(.selected):hover .title,
+body[data-theme="dark"] .choice.start-choice-bottom:not(.selected):hover .title{
+  color:#ffd88f !important;
+}
 
 </style>
 
@@ -1480,6 +1505,65 @@ body[data-theme="dark"] .theme-switch button[aria-pressed="true"]{background:#34
 .review-disabled .field,.review-disabled .acc-panel{opacity:.55}
 .review-disabled input,.review-disabled textarea,.review-disabled select{cursor:not-allowed}
 .review-note{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--amber-soft);color:var(--ink);font-size:12.5px;font-weight:700}
+
+/* تب مارشال — چیدمان ۴ ستونی حالت رینگ آنالوگ با هم‌ترازی دقیق ارتفاع تک‌فیلدها با ۳ سلول زیر هم */
+.marshall-analog-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:14px 16px;
+  align-items:stretch;
+}
+.marshall-analog-col{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.marshall-analog-col > label,
+.marshall-analog-col .marshall-col-label{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ui-ink);
+  min-height:24px;
+  display:flex;
+  align-items:flex-end;
+  margin-bottom:6px;
+  line-height:1.4;
+}
+.marshall-analog-col.marshall-single input{
+  flex:1 1 auto;
+  width:100%;
+  text-align:center !important;
+  font-size:15px;
+  font-weight:700;
+}
+.marshall-stack{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1 1 auto;
+  justify-content:space-between;
+}
+.marshall-stack .field{
+  gap:2px;
+  margin:0;
+}
+.marshall-stack .field input{
+  padding:8px 10px;
+  font-size:13.5px;
+}
+@media(max-width:760px){
+  .marshall-analog-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
+@media(max-width:480px){
+  .marshall-analog-grid{
+    grid-template-columns:1fr;
+  }
+  .marshall-analog-col.marshall-single input{
+    min-height:44px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1594,8 +1678,12 @@ const S = {
   // step6 - مارشال
   ringType:"digital",
   ringFactor:"", dialReading:"", flow:"",
+  dialReading1:"", dialReading2:"", dialReading3:"",
+  flowFactor:"", flow1:"", flow2:"", flow3:"",
   g1:"", g2:"", g3:"",
 
+  qcCompanyName:"",
+  qcLogoDataUrl:"",
   confirmed:false,
   reportGenerated:false   // ← این خط اضافه شود
 };
@@ -1730,7 +1818,7 @@ const FIELD_SPEC = {
   /* --- درصد قیر --- */
   totalWeight:_num(1), filterDryInitial:_num(1), filterAfterTest:_num(1), materialAfterWash:_num(1),
   gasolineUsed:_num(0),               // میلی‌لیتر (ml)، عدد صحیح؛ در K4 = gasolineUsed×dishFactor/100 ضرب می‌شود (واحد قبلی gr/ml)
-  dishFactor:_num(3),
+  dishFactor:_num(null),
 
   /* --- دانه‌بندی: اوزان با ۱ رقم اعشار --- */
   ret34:_num(1,{activeIf:()=>isAsphaltSize()==="19"}), ret12:_num(1,{activeIf:()=>isAsphaltSize()==="19"}), ret316:_num(1,{activeIf:()=>isAsphaltSize()==="19"}),
@@ -1743,8 +1831,15 @@ const FIELD_SPEC = {
   /* --- مارشال --- */
   gwax:_num(null,{activeIf:()=>S.waxMethod==="with"}),
   ringFactor:_num(null,{activeIf:()=>S.ringType!=="digital"}),
-  dialReading:_num(0),                // قرائت گیج: عدد صحیح
-  flow:_num(null)
+  dialReading:_num(0,{activeIf:()=>S.ringType==="digital"}),                // قرائت گیج دیجیتال: عدد صحیح
+  dialReading1:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  dialReading2:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  dialReading3:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  flowFactor:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  flow:_num(null,{activeIf:()=>S.ringType==="digital"}),
+  flow1:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  flow2:_num(null,{activeIf:()=>S.ringType==="analog"}),
+  flow3:_num(null,{activeIf:()=>S.ringType==="analog"})
 };
 
 /* ===================== محدوده‌ی ورود (کف و سقف تقریبی) =====================
@@ -1786,7 +1881,6 @@ const INPUT_RANGE = {
   totalWeight:[500, 5000, "gr"], materialAfterWash:[500, 5000, "gr"],
   filterDryInitial:[0.1, 200, "gr"], filterAfterTest:[0.1, 200, "gr"],
   gasolineUsed:[0, 6000, "ml"],
-  dishFactor:[0.1, 10, ""],
 
   /* دانه‌بندی */
   ret34:[0,5000,"gr"], ret12:[0,5000,"gr"], ret316:[0,5000,"gr"], ret8:[0,5000,"gr"], ret50:[0,5000,"gr"], ret200:[0,5000,"gr"],
@@ -1796,7 +1890,14 @@ const INPUT_RANGE = {
   /* مارشال */
   ringFactor:[0.5, 20, "kg/div"],
   dialReading:()=> S.ringType === "digital" ? [100, 8000, "kg"] : [20, 2000, "div"],   // دیجیتال: خود استحکام خام (kg) ؛ آنالوگ: تعداد درجه
-  flow:[0.5, 10, "mm"]                  // نشریه 234 جدول 9-13: نرمی مجاز 2 تا 4.5 mm (مارشال استاندارد) و تا 6.8 mm (مارشال اصلاح‌شده)
+  dialReading1:[20, 2000, "div"],
+  dialReading2:[20, 2000, "div"],
+  dialReading3:[20, 2000, "div"],
+  flowFactor:[0.01, 20, ""],
+  flow:[0.5, 10, "mm"],                 // نشریه 234 جدول 9-13: نرمی مجاز 2 تا 4.5 mm (مارشال استاندارد) و تا 6.8 mm (مارشال اصلاح‌شده)
+  flow1:[0.5, 200, ""],
+  flow2:[0.5, 200, ""],
+  flow3:[0.5, 200, ""]
 };
 function _rangeOf(key){
   if(RANGE_LEVEL === "off") return null;
@@ -2209,8 +2310,25 @@ function calculate(s){
   const E2 = num(s.pbaDesign), E3 = num(s.gac);
   const effBitumen = O!==0 ? U13-(((100-U13)*E2)/100) : 0;
 
-  const ringFactor = s.ringType==="digital" ? 1 : num(s.ringFactor);
-  const dialReading = num(s.dialReading);
+  const isAnalog = s.ringType === "analog";
+  const ringFactor = isAnalog ? num(s.ringFactor) : 1;
+  let dialReading = 0;
+  let flowFinal = 0;
+  if (isAnalog) {
+    const dialVals = [s.dialReading1, s.dialReading2, s.dialReading3]
+      .filter(v => hasVal(v) && String(v).trim() !== "")
+      .map(num);
+    dialReading = dialVals.length > 0 ? dialVals.reduce((a, b) => a + b, 0) / dialVals.length : 0;
+
+    const flowVals = [s.flow1, s.flow2, s.flow3]
+      .filter(v => hasVal(v) && String(v).trim() !== "")
+      .map(num);
+    const avgFlow = flowVals.length > 0 ? flowVals.reduce((a, b) => a + b, 0) / flowVals.length : 0;
+    flowFinal = avgFlow * num(s.flowFactor);
+  } else {
+    dialReading = num(s.dialReading);
+    flowFinal = num(s.flow);
+  }
   // ضریب اصلاح باید بر اساس حجم واقعی نمونه و با همان روش تعیین Gmb محاسبه شود.
   // بدون موم: حجم = وزن خشک در هوا / Gmb (از رابطه‌ی ارشمیدس معادل SSD-Water است).
   // با موم: حجم از اختلاف حجمی تصحیح‌شده‌ی روش موم به دست می‌آید؛ استفاده از وزن‌های بدون موم در این حالت خطاست.
@@ -2280,7 +2398,7 @@ function calculate(s){
 
   return {
     avgAir, avgWater, avgSSD, Hind, GmbReport, GmbWaxReport,
-    Pb, K7, fracturePct, pan, sumPct, F19, effBitumen, stabilityCorrected, correctionFactor, avgVolume, sampleVolumes,
+    Pb, K7, fracturePct, pan, sumPct, F19, effBitumen, stabilityCorrected, flow: flowFinal, correctionFactor, avgVolume, sampleVolumes,
     fillerToEffBitumen, VMA, Va, VFA, vaMethod, F4o,
     gsbDesign, gsbDesignComputed, Gse, GmmEstimated, passing
   };
@@ -2550,6 +2668,7 @@ function makeField(key, label, opts={}){
   const errMsg = el("div",{class:"error-msg"}, "این فیلد خالی است؛ لطفاً مقدار را وارد کنید.");
   wrap.appendChild(errMsg);
   wrap._key = key;
+  persianizeDigits(document, wrap);
   return wrap;
 }
 
@@ -2575,6 +2694,29 @@ function makeAsphaltSizeField(label="سایز آسفالت"){
   wrap.appendChild(select);
   wrap.appendChild(el("div", {class:"error-msg"}, "سایز آسفالت را انتخاب کنید."));
   wrap._key = "asphaltSize";
+  return wrap;
+}
+
+function makeAsphaltTypeField(label="نوع آسفالت"){
+  const wrap = el("div", {class:"field"});
+  wrap.appendChild(el("label", {}, label));
+  const select = el("select", {dir:"rtl", class:"design-size-select"});
+  select.appendChild(el("option", {value:""}, "انتخاب نوع آسفالت..."));
+  select.appendChild(el("option", {value:"بیندر"}, "بیندر"));
+  select.appendChild(el("option", {value:"توپکا"}, "توپکا"));
+  const cur = String(S.asphaltType ?? "").trim();
+  if(cur && cur !== "بیندر" && cur !== "توپکا"){
+    select.appendChild(el("option", {value:cur}, cur));
+  }
+  select.value = cur;
+  select.addEventListener("change", ()=>{
+    S.asphaltType = select.value;
+    clearFieldError(wrap);
+    if(technicianImportActive) markImportMissingFields(wrap.closest(".card"));
+  });
+  wrap.appendChild(select);
+  wrap.appendChild(el("div", {class:"error-msg"}, "نوع آسفالت را انتخاب کنید."));
+  wrap._key = "asphaltType";
   return wrap;
 }
 
@@ -2691,7 +2833,7 @@ function validateStep(container){
    - دمای آسفالت 100–163 °C ، دمای محیط ≥ 10 °C
    - Gmb 2.20–2.50 ، Pb 3.5–6.5 ٪
    - شکستگی دو جبهه ≥ 80٪ (ESAL 3 تا 10 میلیون، عمق ≤ 100 mm)
-   - Va 2.4–5.6 (4 ± 1.6) ، VMA ≥ 13 ، VFA 65–75 ، F/A 0.6–1.2   (استحکام و نرمی بررسی پذیرش ندارند)
+   - Va 2.4–5.6 (4 ± 1.6) ، VMA ≥ 13 ، VFA 65–75 ، F/A 0.6–1.4   (استحکام و نرمی بررسی پذیرش ندارند)
    - اختلاف مجاز ±0.04 (مقدار = گزارش − طرح):
        Gagg (Gsb) گزارش با Gagg طرح ،
        و فقط در صورت انجام تست رایس: Gse گزارش با Gse طرح و Gmm رایس با Gmm طرح
@@ -2803,7 +2945,7 @@ const ACCEPT_DEFS = [
     high:"VFA زیاد است؛ خطر قیرزدگی." },
 
   { id:"fa", tabs:["gradation"], label:"نسبت فیلر به قیر مؤثر (F/A)", unit:"", dec:OUTPUT_DEC.fa,
-    def:()=>({min:0.6, max:1.2}),
+    def:()=>({min:0.6, max:1.4}),
     src:"نشریه 101 بند 3-3-1-2-20 و نشریه 234 بند 9-7-7",
     items:(r)=>[{v:(_volReady(r) && _gradReady() && r.effBitumen > 0) ? r.fillerToEffBitumen : null, lv:"fa"}],
     low:"فیلر نسبت به قیر مؤثر کم است.",
@@ -3285,7 +3427,7 @@ function renderStep0(card){
     makeField("sampleTime","ساعت نمونه‌برداری",{hint:"مثال: 14:30"}),
     makeField("reportDate","تاریخ گزارش",{hint:"مثال: 1405/03/20"}),
     makeField("plant","کارخانه آسفالت"),
-    makeField("asphaltType","نوع آسفالت",{hint:"مثال: بیندر"}),
+    makeAsphaltTypeField("نوع آسفالت"),
     makeAsphaltSizeField("سایز آسفالت"),
     makeField("sampleLocation","محل نمونه‌برداری",{span2:true}),
     // --- دماها کنار هم ---
@@ -3364,6 +3506,9 @@ function resetForNewReport(fromNewDesignClick=false){
     if(keepKeys.has(k)) return;
     S[k] = defaults.hasOwnProperty(k) ? defaults[k] : "";
   });
+  if (typeof resetQcBrandingForNewReport === "function") {
+    resetQcBrandingForNewReport();
+  }
   currentStep = fromNewDesignClick ? 3 : 2;
   renderApp();
   window.scrollTo({top:0, behavior:"smooth"});
@@ -3406,6 +3551,9 @@ function loadTechnicianDataFromFile(file, onDone){
         "air1","air2","air3","water1","water2","water3","ssd1","ssd2","ssd3",
         "totalWeight","filterDryInitial","filterAfterTest","materialAfterWash","gasolineUsed","dishFactor","dialReading","flow"];
       common.forEach(k=>{ S[k] = obj[k] === undefined || obj[k] === null ? "" : String(obj[k]); });
+      ["ringType","ringFactor","flowFactor","dialReading1","dialReading2","dialReading3","flow1","flow2","flow3"].forEach(k=>{
+        if(obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") S[k] = String(obj[k]);
+      });
       const importedSampleNo = obj.sampleNo ?? obj.sampleNumber;
       S.sampleNo = importedSampleNo === undefined || importedSampleNo === null ? "" : String(importedSampleNo);
       S.asphaltSize = size;
@@ -3448,11 +3596,21 @@ const FULL_REPORT_KEYS = [
   "ret112","ret1","ret34_25","ret12_25","ret38_25","ret4_25","ret8_25","ret50_25","ret200_25",
   "crush34","crush12","crush316","crush8","crush112","crush1",
   // آزمایش مارشال
-  "waxMethod","gwax","ringType","ringFactor","dialReading","flow"
+  "waxMethod","gwax","ringType","ringFactor","dialReading","flow",
+  "dialReading1","dialReading2","dialReading3","flowFactor","flow1","flow2","flow3"
 ].concat(ACCEPT_KEYS);   // + حداقل/حداکثرهای محدوده‌ی پذیرش (accept.js)
 
 function collectFullReportData(){
-  const o = { _type: "asphalt_full_report", _savedAt: new Date().toISOString(), _reportSerial:S.reportSerial||"", _userCode:S.userCode||"", _reportMode:S.archivedReport?"archived":S.reportMode||"official" };
+  const qcBrand = (typeof getQcBranding === "function") ? getQcBranding() : { companyName: "", logoDataUrl: "" };
+  const o = {
+    _type: "asphalt_full_report",
+    _savedAt: new Date().toISOString(),
+    _reportSerial: S.reportSerial || "",
+    _userCode: S.userCode || "",
+    _reportMode: S.archivedReport ? "archived" : S.reportMode || "official",
+    _qcCompanyName: (qcBrand.companyName || "").trim(),
+    _qcLogoDataUrl: qcBrand.logoDataUrl || ""
+  };
   FULL_REPORT_KEYS.forEach(k => { o[k] = S[k] ?? ""; });
   return o;
 }
@@ -3466,6 +3624,8 @@ function applyFullReportData(o){
     }
   });
   ACCEPT_KEYS.forEach(k => { if(!(k in o)) S[k] = ""; });   // فایل بدون محدوده‌ی پذیرش → پیش‌فرض‌های استاندارد
+  if(S.ringType === "analog" && !S.dialReading1 && S.dialReading) S.dialReading1 = S.dialReading;
+  if(S.ringType === "analog" && !S.flow1 && S.flow) S.flow1 = S.flow;
   S.startChoice = "loadReport";
   S.designChoice = "";
   S.techLoaded = false;
@@ -3476,6 +3636,11 @@ function applyFullReportData(o){
   S.archivedReport = !!S.reportSerial;
   S.rawSaved = false;
   S.rawSaveRequested = false;
+  S.qcCompanyName = (o._qcCompanyName !== undefined && o._qcCompanyName !== null) ? String(o._qcCompanyName).trim() : "";
+  S.qcLogoDataUrl = (o._qcLogoDataUrl !== undefined && o._qcLogoDataUrl !== null) ? String(o._qcLogoDataUrl) : "";
+  if (typeof syncQcBrandingFromReport === "function") {
+    syncQcBrandingFromReport(S.qcCompanyName, S.qcLogoDataUrl);
+  }
   S.confirmed = false;
   S.reportGenerated = false;
   return true;
@@ -3874,6 +4039,14 @@ function renderStep3(card){
     spans.pb.textContent = liveFmtPct(r.Pb, OUTPUT_DEC.pb);
     spans.k7.textContent = liveFmt(r.K7, OUTPUT_DEC.dryWeight);
   });
+
+  const liveEff = liveResultBox("درصد قیر مؤثر (برخط)", [
+    {id:"pbe", label:"درصد قیر مؤثر (Pbe)"},
+  ]);
+  card.appendChild(liveEff);
+  bindLiveBox(card, liveEff, (r, spans)=>{
+    spans.pbe.textContent = (r.GmbReport > 0 && _pbReady() && r.K7 > 0) ? liveFmtPct(r.effBitumen, OUTPUT_DEC.pb) : "—";
+  });
   addAcceptPanel(card, "bitumen");   // محدوده‌ی پذیرش (بالای تب) — accept.js
 }
 </script>
@@ -3923,10 +4096,20 @@ function renderStep4(card){
 <script>
 /* ===================== REPORT (final step) ===================== */
 function td(cls, text){ return el("td",{class:cls}, text); }
+function persianizeDigits(doc, root){
+  const showText = doc.defaultView?.NodeFilter?.SHOW_TEXT ?? NodeFilter.SHOW_TEXT;
+  const walker = doc.createTreeWalker(root, showText, null), nodes = [];
+  while(walker.nextNode()){
+    const pTag = walker.currentNode.parentNode && walker.currentNode.parentNode.tagName;
+    if(pTag === "STYLE" || pTag === "SCRIPT") continue;
+    if(/[0-9]/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+  }
+  nodes.forEach(node => { node.nodeValue = node.nodeValue.replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]); });
+}
 /* مقدار چپ‌به‌راست و ایزوله (تاریخ، ساعت، عدد+واحد) تا در متن راست‌چین جابه‌جا/برعکس نشود (مثل «C° 25»).
    calt خاموش است چون فونت Vazirmatn جای «/» بین ارقام را بسته به بافت عوض می‌کند و html2canvas
    متن را تکه‌تکه می‌کشد؛ نتیجه‌اش روی‌هم‌افتادن اسلش با رقم بود (1405/05/28 ← 140‌505/28). */
-function ltr(text){ return el("span",{dir:"ltr",style:"display:inline-block;unicode-bidi:isolate;font-feature-settings:'calt' 0;"}, text); }
+function ltr(text){ return el("span",{dir:"ltr",style:"display:inline-block;unicode-bidi:isolate;font-feature-settings:'ss01' 0,'calt' 0;"}, text); }
 
 function buildGradationSVG(r){
   const W=700, H=330, padL=54, padR=16, padT=36, padB=28;
@@ -3963,7 +4146,9 @@ function buildGradationSVG(r){
     topAxis += `<text x="${x}" y="${padT-9}" font-size="9" text-anchor="middle" fill="#2b2e33" font-weight="700">${sieveLabels[i]}</text>`;
   });
   topAxis += `<text x="${padL+plotW/2}" y="10" font-size="9" text-anchor="middle" fill="#5b5f66">شماره الک</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+  const svgFontStyle = document.getElementById("vazirmatn-font-defs")?.textContent || "";
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="font-family:'Vazirmatn',system-ui,sans-serif;">
+    <defs><style>${svgFontStyle}</style></defs>
     ${grid}${topAxis}
     <polyline points="${ptStr(upper)}" fill="none" stroke="#a86a2e" stroke-width="1.6"/>
     <polyline points="${ptStr(lower)}" fill="none" stroke="#a86a2e" stroke-width="1.6"/>
@@ -3983,17 +4168,23 @@ function buildGradationSVG(r){
 function buildReportSheet(r){
   const wrap = el("div",{id:"reportSheet"});
   const qcBrand = (typeof getQcBranding === "function") ? getQcBranding() : { companyName: "", logoDataUrl: "" };
-  const reportTitle = el("h3",{});
-  reportTitle.innerHTML = 'گزارش آزمایش طرح اختلاط آسفالت <span dir="rtl" style="direction:rtl;unicode-bidi:isolate;display:inline-block;">(بیندر/توپکا)</span>';
-  if (qcBrand.companyName) {
-    reportTitle.appendChild(document.createTextNode(" "));
-    const qcSpan = el("span", { dir: "rtl", style: "direction:rtl;unicode-bidi:isolate;display:inline-block;" }, qcBrand.companyName);
-    reportTitle.appendChild(qcSpan);
+  const qcName = (qcBrand.companyName || "").trim();
+  const reportTitle = el("h3", qcName ? { style: "font-size:13.5px;font-weight:700;line-height:1.5;margin:0;" } : {});
+  if (qcName) {
+    reportTitle.textContent = "گزارش آزمایش آسفالت گرم";
+  } else {
+    reportTitle.innerHTML = 'گزارش آزمایش طرح اختلاط آسفالت <span dir="rtl" style="direction:rtl;unicode-bidi:isolate;display:inline-block;">(بیندر/توپکا)</span>';
   }
+  const qcTitleLine = qcName
+    ? el("div", {
+        class: "rtitle-qc",
+        dir: "rtl",
+        style: "font-size:16px;font-weight:700;color:var(--charcoal);line-height:1.5;margin:2px 0 0;unicode-bidi:isolate;"
+      }, qcName)
+    : null;
   const rtitleChildren = [
     reportTitle,
-    el("div",{class:"rsub"},"بر اساس نشریه ۱۰۱ / ضابطه ۷۷۳ / ASTM-AASHTO"),
-    (S.reportMode==="official"||S.archivedReport) && (S.reportSerial||!S.rawSaved) ? el("div",{class:"rsub",style:"font-weight:700;color:#1f3d6b;margin-top:4px;"},"شماره سریال: "+(S.reportSerial||makeReportSerial())) : null,
+    qcTitleLine,
     S.reportMode==="review" ? el("div",{class:"rsub",style:"font-weight:700;color:#9a5b00;margin-top:4px;"},"صرفاً جهت بررسی — فاقد شماره سریال") : null,
     S.projectName ? el("div",{class:"rsub",style:"font-weight:700;color:#2b2e33;margin-top:4px;"}, "پروژه: "+S.projectName) : null
   ];
@@ -4017,16 +4208,16 @@ function buildReportSheet(r){
 
   table.appendChild(el("tr",{},[(()=>{const t=td("section",""); t.setAttribute("colspan","6"); t.style.height="10px"; return t;})()]));
   table.appendChild(el("tr",{},[td("label","کارفرما"),td("val",S.employer||"—"),td("label","دمای محیط"),td("val",ltr((S.ambientTemp||"—")+" °C")),td("label","تاریخ نمونه‌برداری"),td("val",ltr(S.sampleDate||"—"))]));
-  table.appendChild(el("tr",{},[td("label","کارخانه"),td("val",S.plant||"—"),td("label","دمای آسفالت"),td("val",ltr((S.asphaltTemp||"—")+" °C")),td("label","تاریخ گزارش"),td("val",ltr(S.reportDate||"—"))]));
-  table.appendChild(el("tr",{},[td("label","نوع آسفالت"),td("val",S.asphaltType||"—"),td("label","درصد قیر نمونه"),td("val",fmt(r.Pb, OUTPUT_DEC.pb)+" %"),td("label","شماره نمونه"),td("val",S.reportMode==="review"?"—":(S.sampleNo||"—")+"_AS")]));
-  table.appendChild(el("tr",{},[td("label","سایز آسفالت"),td("val",S.asphaltSize||"—"),td("label","وزن مخصوص مارشال (Gmb)"),td("val",fmt(r.GmbReport, OUTPUT_DEC.gmb)),td("label","شماره درخواست"),td("val",S.reqNo||"—")]));
-  table.appendChild(el("tr",{},[td("label","تاریخ طرح"),td("val",ltr(S.designDate||"—")),td("label","فضای خالی (Va) %"),td("val",fmt(r.Va, OUTPUT_DEC.va)+" %"),td("label","تاریخ درخواست"),td("val",ltr(S.reqDate||"—"))]));
-  table.appendChild(el("tr",{},[td("label","ساعت نمونه‌برداری"),td("val",ltr(S.sampleTime||"—")),td("label","درصد شکستگی"),td("val",fmt(r.fracturePct, OUTPUT_DEC.fracture)+" %"),td("label","استحکام اصلاح‌شده (kg)"),td("val",fmt(r.stabilityCorrected, OUTPUT_DEC.stability))]));
-  table.appendChild(el("tr",{},[td("label","وزن مخصوص حقیقی مصالح (Gsb)"),td("val",fmt(r.F19,4)),td("label","VMA %"),td("val",fmt(r.VMA, OUTPUT_DEC.vma)+" %"),td("label","نرمی -  (mm)"),td("val",fmt(num(S.flow),1))]));
+  table.appendChild(el("tr",{},[td("label","پیمانکار"),td("val",S.contractor||"—"),td("label","دمای آسفالت"),td("val",ltr((S.asphaltTemp||"—")+" °C")),td("label","تاریخ گزارش"),td("val",ltr(S.reportDate||"—"))]));
+  table.appendChild(el("tr",{},[td("label","کارخانه"),td("val",S.plant||"—"),td("label","درصد قیر نمونه"),td("val",fmt(r.Pb, OUTPUT_DEC.pb)+" %"),td("label","شماره نمونه"),td("val",S.reportMode==="review"?"—":(S.sampleNo||"—")+"_AS")]));
+  table.appendChild(el("tr",{},[td("label","نوع آسفالت"),td("val",S.asphaltType||"—"),td("label","وزن مخصوص مارشال (Gmb)"),td("val",fmt(r.GmbReport, OUTPUT_DEC.gmb)),td("label","شماره درخواست"),td("val",S.reqNo||"—")]));
+  table.appendChild(el("tr",{},[td("label","سایز آسفالت"),td("val",S.asphaltSize||"—"),td("label","فضای خالی (Va) %"),td("val",fmt(r.Va, OUTPUT_DEC.va)+" %"),td("label","تاریخ درخواست"),td("val",ltr(S.reqDate||"—"))]));
+  table.appendChild(el("tr",{},[td("label","تاریخ طرح"),td("val",ltr(S.designDate||"—")),td("label","درصد شکستگی"),td("val",fmt(r.fracturePct, OUTPUT_DEC.fracture)+" %"),td("label","استحکام اصلاح‌شده (kg)"),td("val",fmt(r.stabilityCorrected, OUTPUT_DEC.stability))]));
+  table.appendChild(el("tr",{},[td("label","ساعت نمونه‌برداری"),td("val",ltr(S.sampleTime||"—")),td("label","VMA %"),td("val",fmt(r.VMA, OUTPUT_DEC.vma)+" %"),td("label","نرمی -  (mm)"),td("val",fmt(r.flow,1))]));
   // ردیف اول: پارامترهای اصلی طرح
  // اصلاح نهایی چیدمان: ترکیب پارامترها در دو ردیف مرتب
   table.appendChild(el("tr", {}, [
-      td("label", "درصد قیر مؤثر"), td("val", fmt(r.effBitumen, OUTPUT_DEC.pb) + " %"),
+      td("label", "وزن مخصوص حقیقی مصالح (Gsb)"), td("val", fmt(r.F19, 4)),
       td("label", "VFA %"), td("val", fmt(r.VFA, OUTPUT_DEC.vfa) + " %"),
       td("label", "نسبت فیلر به قیر (F/A)"), td("val", fmt(r.fillerToEffBitumen, OUTPUT_DEC.fa))
   ]));
@@ -4124,7 +4315,8 @@ function renderStep6(card){
   chk.checked=!!S.confirmed;
   const lbl=el("label",{for:"confirmChk"},"مقادیر بالا را بررسی کردم و صحت آن‌ها را تأیید می‌کنم.");
   confirmBox.appendChild(chk); confirmBox.appendChild(lbl); card.appendChild(confirmBox);
-  const status=el("div",{style:"text-align:center;margin:10px 0;font-weight:700;color:var(--ink-soft);"},S.rawSaved?"ذخیره فایل خام توسط شما تأیید شد؛ اکنون می‌توانید تصویر گزارش را دریافت کنید.":S.rawSaveRequested?"دانلود به مرورگر سپرده شد. پس از بررسی و ذخیره فایل، دکمه تأیید را بزنید.":S.reportMode==="review"?"حالت بررسی: شماره سریال و ذخیره تصویر غیرفعال است.":S.confirmed?"":"");
+  const getStatusText=()=>S.reportGenerated?"تصویر گزارش دریافت شد؛ اکنون می‌توانید گزارش جدید را شروع کنید.":S.rawSaved?"ذخیره فایل خام توسط شما تأیید شد؛ اکنون می‌توانید تصویر گزارش را دریافت کنید.":S.rawSaveRequested?"دانلود به مرورگر سپرده شد. پس از بررسی و ذخیره فایل، دکمه تأیید را بزنید.":S.reportMode==="review"?"حالت بررسی: شماره سریال و ذخیره تصویر غیرفعال است.":S.confirmed?"":"";
+  const status=el("div",{style:"text-align:center;margin:10px 0;font-weight:700;color:var(--ink-soft);"},getStatusText());
   card.appendChild(status);
   card.appendChild(el("div",{class:"report-flow-hint",style:"text-align:center;white-space:nowrap;overflow-x:auto;font-size:12px;font-weight:700;color:#52ddff;text-shadow:0 0 5px rgba(82,221,255,.22);margin:12px 0 6px;"},S.reportMode==="review"?"حالت بررسی: ذخیره فایل دیجیتال و تصویر در این مسیر غیرفعال است.":"برای دریافت گزارش، دکمه‌ها را به‌ترتیب فعال کنید: ذخیره فایل دیجیتال، تأیید ذخیره، تصویر گزارش، گزارش جدید."));
   const exportBar=el("div",{class:"export-bar report-action-stack"});
@@ -4133,8 +4325,8 @@ function renderStep6(card){
   const btnImg=el("button",{class:"btn-amber"},"ذخیره تصویر گزارش");
   const btnReset=el("button",{class:"btn-new-report"},"شروع گزارش جدید");
   const canArchive=S.reportMode!=="review";
-  const canImage=S.confirmed&&S.rawSaved&&canArchive;
-  btnImg.disabled=!canImage;
+  const isImageReady=()=>S.confirmed&&S.rawSaved&&canArchive&&!S.reportGenerated;
+  btnImg.disabled=!isImageReady();
   btnSaveRaw.disabled=!S.confirmed||!canArchive||S.rawSaved||S.rawSaveRequested;
   btnSaveRaw.style.display=canArchive?"":"none";
   btnConfirmRaw.disabled=!S.confirmed||!canArchive||!S.rawSaveRequested||S.rawSaved;
@@ -4167,35 +4359,30 @@ function renderStep6(card){
     btnSaveRaw.style.display=canArchive?"":"none";
     btnConfirmRaw.disabled=!S.confirmed||!canArchive||!S.rawSaveRequested||S.rawSaved;
     btnConfirmRaw.style.display=canArchive?"":"none";
-    btnImg.disabled=!(S.confirmed&&S.rawSaved&&canArchive);
+    btnImg.disabled=!isImageReady();
     btnImg.style.display=canArchive?"":"none";
     btnReset.disabled=!(S.reportGenerated||(S.reportMode==="review"&&S.confirmed));
-    status.textContent=S.rawSaved?"ذخیره فایل خام توسط شما تأیید شد؛ اکنون می‌توانید تصویر گزارش را دریافت کنید.":S.rawSaveRequested?"دانلود به مرورگر سپرده شد. پس از بررسی و ذخیره فایل، دکمه تأیید را بزنید.":S.reportMode==="review"?"حالت بررسی: شماره سریال و ذخیره تصویر غیرفعال است.":S.confirmed?"":"";
+    status.textContent=getStatusText();
   });
-  function persianizeExportDigits(doc,root){
-     const showText=doc.defaultView?.NodeFilter?.SHOW_TEXT ?? NodeFilter.SHOW_TEXT;
-     const walker=doc.createTreeWalker(root,showText,null), nodes=[];
-     while(walker.nextNode()) if(/[0-9]/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
-     nodes.forEach(node=>{node.nodeValue=node.nodeValue.replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);});
-   }
    async function generateReportCanvas(){
     const target=document.getElementById("reportSheet");
     await ensureHtml2Canvas();
     await document.fonts.ready;
     return await html2canvas(target,{scale:2,backgroundColor:"#ffffff",useCORS:true,letterRendering:true,onclone:(clonedDoc)=>{
       clonedDoc.querySelectorAll('#reportSheet [dir="rtl"]').forEach(node=>{node.style.direction="rtl";node.style.unicodeBidi="isolate";node.style.display="inline-block";});
-      const sheet=clonedDoc.getElementById("reportSheet"); if(sheet){persianizeExportDigits(clonedDoc,sheet);fixParensForExport(clonedDoc,sheet);}
+      const sheet=clonedDoc.getElementById("reportSheet"); if(sheet){persianizeDigits(clonedDoc,sheet);fixParensForExport(clonedDoc,sheet);}
     }});
   }
   btnImg.addEventListener("click",async()=>{
-    if(!canImage)return;
+    if(!isImageReady())return;
     const originalText=btnImg.innerText; btnImg.disabled=true; btnImg.innerText="در حال ساخت تصویر...";
     try{
       const canvas=await generateReportCanvas();
       const link=document.createElement("a"); link.href=canvas.toDataURL("image/png"); link.download=reportFileBase()+".png"; link.click();
       S.reportGenerated=true; btnReset.disabled=false; btnReset.style.display="";
+      status.textContent=getStatusText();
     }catch(e){console.error("خطا در تولید تصویر:",e);alert("خطا در تولید تصویر: "+(e&&e.message?e.message:String(e)));}
-    finally{btnImg.disabled=!(S.confirmed&&S.rawSaved&&canArchive);btnImg.innerText=originalText;}
+    finally{btnImg.disabled=!isImageReady();btnImg.innerText=originalText;}
   });
 }
 </script>
@@ -4287,56 +4474,105 @@ function renderStep5(card){
   },"توجه: با انتخاب «با موم»، در تب «وزن مخصوص» فیلدهای وزن نمونه‌ی موم‌اندود هم فعال می‌شود."));
 
 
-  //  ساخت فیلد ضریب رینگ به همراه wrapper
-  const ringFactorField = makeField("ringFactor","ضریب رینگ");
-  const ringFactorWrapper = el("div",{style:(S.ringType==="digital"?"opacity:0.5;pointer-events:none;":"")});
-  ringFactorWrapper.appendChild(ringFactorField);
+  const inputsContainer = el("div",{style:"margin-top:4px;"});
+  card.appendChild(inputsContainer);
+
+  function makeAnalogSingleCol(key, labelText, placeholderText){
+    const col = el("div",{class:"field marshall-analog-col marshall-single"});
+    const lab = el("label",{}, labelText);
+    col.appendChild(lab);
+    const inp = el("input",{type:"text", placeholder:placeholderText || "0"});
+    bindTypedInput(inp, key, col);
+    col.appendChild(inp);
+    const errMsg = el("div",{class:"error-msg"},"این فیلد خالی است؛ لطفاً مقدار را وارد کنید.");
+    col.appendChild(errMsg);
+    col._key = key;
+    return col;
+  }
+
+  function makeAnalogStackCol(labelText, keys){
+    const col = el("div",{class:"marshall-analog-col"});
+    col.appendChild(el("div",{class:"marshall-col-label"}, labelText));
+    const stack = el("div",{class:"marshall-stack"});
+    keys.forEach((k, idx)=>{
+      const sub = el("div",{class:"field"});
+      const inp = el("input",{type:"text", placeholder:"نمونه " + (idx+1)});
+      bindTypedInput(inp, k, sub);
+      inp.style.textAlign = "right";
+      sub.appendChild(inp);
+      sub.appendChild(el("div",{class:"error-msg"},"این فیلد خالی است؛ لطفاً مقدار را وارد کنید."));
+      sub._key = k;
+      stack.appendChild(sub);
+    });
+    col.appendChild(stack);
+    return col;
+  }
+
+  function renderMarshallInputs(){
+    inputsContainer.innerHTML = "";
+    if(S.ringType === "analog"){
+      const g = el("div",{class:"marshall-analog-grid"});
+      g.appendChild(makeAnalogSingleCol("ringFactor", "ضریب رینگ", "مثلاً 3.367"));
+      g.appendChild(makeAnalogStackCol("قرائت گیج (استحکام خام)", ["dialReading1","dialReading2","dialReading3"]));
+      g.appendChild(makeAnalogSingleCol("flowFactor", "ضریب محاسبه نرمی", "مثلاً 0.254 یا 0.1"));
+      g.appendChild(makeAnalogStackCol("نرمی - Flow", ["flow1","flow2","flow3"]));
+      inputsContainer.appendChild(g);
+    } else {
+      const g = el("div",{class:"grid cols-3"});
+      const ringFactorField = makeField("ringFactor","ضریب رینگ");
+      const ringFactorWrapper = el("div",{style:"opacity:0.5;pointer-events:none;"});
+      ringFactorWrapper.appendChild(ringFactorField);
+      g.appendChild(ringFactorWrapper);
+      g.appendChild(makeField("dialReading","قرائت گیج (استحکام خام)"));
+      g.appendChild(makeField("flow","نرمی - Flow (mm)",{hint:"عیناً در گزارش درج می‌شود"}));
+      inputsContainer.appendChild(g);
+    }
+    if(technicianImportActive) markImportMissingFields(card);
+  }
+
+  const live = liveResultBox("نتیجه‌ی محاسبه (برخط)", [
+    {id:"volume", label:"میانگین حجم نمونه (cm³)"},
+    {id:"corr", label:"ضریب اصلاح حجم"},
+    {id:"stab", label:"استحکام اصلاح‌شده (kg)"},
+    {id:"flow", label:"نرمی (mm)"},
+  ]);
+
+  function refreshMarshallLive(){
+    const r = calculate(S);
+    const spans = live._spans;
+    spans.volume.textContent = liveFmt(r.avgVolume, 1);
+    spans.corr.textContent = liveFmt(r.correctionFactor, OUTPUT_DEC.corrFactor);
+    spans.stab.textContent = liveFmt(r.stabilityCorrected, OUTPUT_DEC.stability);
+    spans.flow.textContent = liveFmt(r.flow, 1);
+  }
 
   // مدیریت کلیک روی منوها
   optDigital.addEventListener("click", ()=>{
     S.ringType="digital"; 
     optDigital.classList.add("selected"); 
     optAnalog.classList.remove("selected");
-    ringFactorWrapper.style.opacity="0.5";
-    ringFactorWrapper.style.pointerEvents="none";
     S.ringFactor = "1";
+    renderMarshallInputs();
+    refreshMarshallLive();
   });
 
   optAnalog.addEventListener("click", ()=>{
     S.ringType="analog"; 
     optAnalog.classList.add("selected"); 
     optDigital.classList.remove("selected");
-    ringFactorWrapper.style.opacity="1";
-    ringFactorWrapper.style.pointerEvents="auto";
-    S.ringFactor = "3.367";
+    if(S.ringFactor === "1") S.ringFactor = "";
+    renderMarshallInputs();
+    refreshMarshallLive();
   });
 
-  // grid با wrapper به‌جای فیلد مستقیم
+  renderMarshallInputs();
 
-  const g = el("div",{class:"grid cols-3"});
-  g.appendChild(ringFactorWrapper);
-  [
-    makeField("dialReading","قرائت گیج (استحکام خام)"),
-    makeField("flow","نرمی - Flow (mm)",{hint:"عیناً در گزارش درج می‌شود"}),
-  ].forEach(f=>g.appendChild(f));
-
-  card.appendChild(g);
-
-  const live = liveResultBox("نتیجه‌ی محاسبه (برخط)", [
-    {id:"volume", label:"میانگین حجم نمونه (cm³)"},
-    {id:"corr", label:"ضریب اصلاح حجم"},
-    {id:"stab", label:"استحکام اصلاح‌شده (kg)"},
-    {id:"va",   label:"فضای خالی (Va)"},
-    {id:"vma",  label:"VMA"},
-    {id:"vfa",  label:"VFA"},
-    {id:"fa",   label:"نسبت فیلر به قیر مؤثر (F/A)"},
-  ]);
   card.appendChild(live);
   bindLiveBox(card, live, (r, spans)=>{
     spans.volume.textContent = liveFmt(r.avgVolume, 1);
     spans.corr.textContent = liveFmt(r.correctionFactor, OUTPUT_DEC.corrFactor);
     spans.stab.textContent = liveFmt(r.stabilityCorrected, OUTPUT_DEC.stability);
-    ["va","vma","vfa","fa"].forEach(id => { spans[id].textContent = accLiveText(id, r, "marshall"); });   // accept.js
+    spans.flow.textContent = liveFmt(r.flow, 1);
   });
   addAcceptPanel(card, "marshall");   // محدوده‌ی پذیرش (بالای تب) — accept.js
 }
@@ -4345,38 +4581,99 @@ function renderStep5(card){
 /* ===================== QC BRANDING (شخصی‌سازی نام شرکت QC و لوگو) ===================== */
 const QC_STORAGE_KEY_NAME = "lian_qc_company_name";
 const QC_STORAGE_KEY_LOGO = "lian_qc_company_logo";
+const QC_STORAGE_KEY_PERSIST = "lian_qc_persist_branding";
 const MAX_LOGO_SIZE_KB = 500;
-let _memQcName = "";
-let _memQcLogo = "";
+
+function isQcBrandingPersistent() {
+  try {
+    return localStorage.getItem(QC_STORAGE_KEY_PERSIST) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function setQcBrandingPersistent(persist) {
+  try {
+    if (persist) {
+      localStorage.setItem(QC_STORAGE_KEY_PERSIST, "1");
+      if (S.qcCompanyName) localStorage.setItem(QC_STORAGE_KEY_NAME, S.qcCompanyName);
+      else localStorage.removeItem(QC_STORAGE_KEY_NAME);
+      if (S.qcLogoDataUrl) localStorage.setItem(QC_STORAGE_KEY_LOGO, S.qcLogoDataUrl);
+      else localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+    } else {
+      localStorage.removeItem(QC_STORAGE_KEY_PERSIST);
+      localStorage.removeItem(QC_STORAGE_KEY_NAME);
+      localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+    }
+  } catch (e) {}
+}
+
+// در شروع برنامه، فقط اگر گزینه «ثابت نگه داشتن» قبلاً فعال شده باشد از localStorage می‌خواند
+(function initQcBrandingState() {
+  try {
+    if (isQcBrandingPersistent()) {
+      S.qcCompanyName = (localStorage.getItem(QC_STORAGE_KEY_NAME) || "").trim();
+      S.qcLogoDataUrl = localStorage.getItem(QC_STORAGE_KEY_LOGO) || "";
+    } else {
+      localStorage.removeItem(QC_STORAGE_KEY_NAME);
+      localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+      S.qcCompanyName = "";
+      S.qcLogoDataUrl = "";
+    }
+  } catch (e) {}
+})();
 
 function getQcBranding() {
-  try {
-    return {
-      companyName: localStorage.getItem(QC_STORAGE_KEY_NAME) || _memQcName || "",
-      logoDataUrl: localStorage.getItem(QC_STORAGE_KEY_LOGO) || _memQcLogo || ""
-    };
-  } catch (e) {
-    return { companyName: _memQcName || "", logoDataUrl: _memQcLogo || "" };
-  }
+  return {
+    companyName: (S.qcCompanyName || "").trim(),
+    logoDataUrl: S.qcLogoDataUrl || ""
+  };
 }
 
 function setQcCompanyName(name) {
   const val = (name || "").trim();
-  _memQcName = val;
+  S.qcCompanyName = val;
   try {
-    if (val) localStorage.setItem(QC_STORAGE_KEY_NAME, val);
-    else localStorage.removeItem(QC_STORAGE_KEY_NAME);
+    if (isQcBrandingPersistent() && !S.archivedReport) {
+      if (val) localStorage.setItem(QC_STORAGE_KEY_NAME, val);
+      else localStorage.removeItem(QC_STORAGE_KEY_NAME);
+    }
   } catch (e) {}
   updateHeaderBrandingDOM();
 }
 
 function setQcLogoDataUrl(dataUrl) {
   const val = dataUrl || "";
-  _memQcLogo = val;
+  S.qcLogoDataUrl = val;
   try {
-    if (val) localStorage.setItem(QC_STORAGE_KEY_LOGO, val);
-    else localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+    if (isQcBrandingPersistent() && !S.archivedReport) {
+      if (val) localStorage.setItem(QC_STORAGE_KEY_LOGO, val);
+      else localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+    }
   } catch (e) {}
+  updateHeaderBrandingDOM();
+}
+
+function syncQcBrandingFromReport(name, logoDataUrl) {
+  S.qcCompanyName = (name || "").trim();
+  S.qcLogoDataUrl = logoDataUrl || "";
+  updateHeaderBrandingDOM();
+}
+
+function resetQcBrandingForNewReport() {
+  if (isQcBrandingPersistent()) {
+    try {
+      S.qcCompanyName = (localStorage.getItem(QC_STORAGE_KEY_NAME) || "").trim();
+      S.qcLogoDataUrl = localStorage.getItem(QC_STORAGE_KEY_LOGO) || "";
+    } catch (e) {}
+  } else {
+    S.qcCompanyName = "";
+    S.qcLogoDataUrl = "";
+    try {
+      localStorage.removeItem(QC_STORAGE_KEY_NAME);
+      localStorage.removeItem(QC_STORAGE_KEY_LOGO);
+    } catch (e) {}
+  }
   updateHeaderBrandingDOM();
 }
 
@@ -4582,8 +4879,26 @@ function renderStepCustomize(card) {
   nameField.appendChild(nameLabel);
   nameField.appendChild(nameInput);
 
+  // سطر سوم: گزینه اختیاری ثابت نگه داشتن نام و لوگو برای گزارش‌های بعدی (پیش‌فرض خاموش)
+  const persistWrap = el("div", { style: "margin-top:4px;padding-top:10px;border-top:1px dashed var(--ui-line);" });
+  const persistLabel = el("label", { style: "display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ui-ink);" });
+  const persistCheck = el("input", { type: "checkbox", style: "width:16px;height:16px;cursor:pointer;" });
+  persistCheck.checked = isQcBrandingPersistent();
+  persistCheck.addEventListener("change", () => {
+    setQcBrandingPersistent(persistCheck.checked);
+    showToast(persistCheck.checked
+      ? "نام و لوگوی QC برای گزارش‌های بعدی در مرورگر ثابت نگه داشته می‌شود"
+      : "حالت مستقل فعال شد؛ با زدن «گزارش جدید»، نام و لوگوی QC نیز پاک می‌شوند");
+  });
+  persistLabel.appendChild(persistCheck);
+  persistLabel.appendChild(document.createTextNode("ثابت نگه داشتن نام و لوگوی QC برای گزارش‌های بعدی (مناسب آزمایشگاه ثابت کارخانه)"));
+  persistWrap.appendChild(persistLabel);
+  persistWrap.appendChild(el("div", { style: "font-size:11px;color:var(--ink-soft);margin-top:4px;margin-right:24px;" },
+    "در حالت پیش‌فرض (خاموش)، نام و لوگوی QC فقط در فایل دیجیتال همین گزارش ذخیره می‌شوند و با کلیک روی «گزارش جدید» پاک می‌گردند."));
+
   stackBox.appendChild(logoField);
   stackBox.appendChild(nameField);
+  stackBox.appendChild(persistWrap);
   customPanel.appendChild(stackBox);
   container.appendChild(customPanel);
 
