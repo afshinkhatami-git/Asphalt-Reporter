@@ -31,7 +31,7 @@ python3 build.py --check legacy/Asphalt_Reporter-26.html
 ```
 
 ## نکات مهم
-
+- لینک اجرا از روی دیوایسهای دیگه : https://afshinkhatami-git.github.io/Asphalt-Reporter/dist/Asphalt_Reporter.html
 - ترتیب بلوک‌ها در `src/manifest.json` عمداً همان ترتیب فایل اصلی است.
   بلوک‌های CSS بعدی قانون‌های قبلی را بازنویسی می‌کنند و بلوک‌های JS
   یک scope سراسری مشترک دارند؛ جابه‌جایی ترتیب بدون تست ممکن است ظاهر یا
